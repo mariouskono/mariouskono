@@ -4,7 +4,7 @@ export const personalInfo = {
   name: "Bertnardo Mario Uskono",
   shortName: "Mario",
   role: "Machine Learning Engineer & Data Science Enthusiast",
-  bio: "Final-year Computer Science student specializing in Informatics with a 3.85 GPA, offering a strong track record in Web Development and Applied Data Science. Distinction Graduate of the DBS Foundation Coding Camp and an Expert-Level Data Scientist alumnus from IDCamp. Proven expertise in engineering predictive models, Recommender Systems, and Computer Vision solutions. Adept at turning complex datasets into actionable digital products, combining rigorous academic research with hands-on industry experience in financial tech and data auditing.",
+  bio: "Computer Science student (awaiting graduation) specializing in Informatics with a 3.85 GPA, offering a strong track record in Web Development and Applied Data Science. Distinction Graduate of the DBS Foundation Coding Camp and an Expert-Level Data Scientist alumnus from IDCamp. Proven expertise in engineering predictive models, Recommender Systems, and Computer Vision solutions. Adept at turning complex datasets into actionable digital products, combining rigorous academic research with hands-on industry experience in financial tech and data auditing.",
   email: "bertnardouskono@gmail.com",
   socials: [
     { name: "GitHub", url: "https://github.com/mariouskono", icon: Github },
@@ -18,9 +18,22 @@ export const personalInfo = {
 export const experiences = [
   {
     id: 1,
+    role: "Bachelor of Computer Science, Informatics",
+    company: "Bhayangkara Jakarta Raya University",
+    period: "Sep 2022 - Present",
+    description: [
+      "Successfully passed the final thesis defense (sidang akhir) and currently awaiting yudisium and graduation (wisuda).",
+      "Specialized in Data Science and Artificial Intelligence with a GPA of 3.85/4.00.",
+      "Completed a final year project (skripsi) focused on Machine Learning implementations.",
+      "Built strong fundamentals in Data Structures, Algorithms, Statistics, and Data Mining."
+    ],
+    technologies: ["Computer Science", "Informatics", "Data Science"]
+  },
+  {
+    id: 2,
     role: "Web Development Specialist",
     company: "PT. BPR Sentral Mandiri (BSM)",
-    period: "Mar 2026 - Present",
+    period: "Mar 2026 - Jun 2026",
     description: [
       "Spearheaded the technical audit and complete redevelopment of the main BSM banking website infrastructure.",
       "Designed, built, and deployed custom web platforms for BSM's strategic partners, including Aureka and Popcorn.",
@@ -30,7 +43,7 @@ export const experiences = [
     technologies: ["Web Development", "Banking Infrastructure", "B2B Platforms", "Security"]
   },
   {
-    id: 2,
+    id: 3,
     role: "Data Scientist",
     company: "IDCamp Indosat Ooredoo Hutchison",
     period: "Sep 2025 - Mar 2026",
@@ -43,7 +56,7 @@ export const experiences = [
     technologies: ["Data Science", "Data Analytics", "Machine Learning", "Python"]
   },
   {
-    id: 3,
+    id: 4,
     role: "Machine Learning Engineer",
     company: "DBS Foundation Coding Camp",
     period: "Feb 2025 - Jun 2025",
@@ -55,19 +68,6 @@ export const experiences = [
       "Soft Skills: Growth Mindset, Stress Management, Persuasive Communication, Personal Branding, and Financial Literacy."
     ],
     technologies: ["Machine Learning", "Data Analytics", "Python"]
-  },
-  {
-    id: 4,
-    role: "Bachelor of Computer Science, Informatics",
-    company: "Bhayangkara Jakarta Raya University",
-    period: "Sept 2022 - Present",
-    description: [
-      "Currently in the final year (8th semester), specializing in Data Science and Artificial Intelligence with a GPA of 3.85/4.00.",
-      "Actively developing a final year project (skripsi) focused on Machine Learning implementations.",
-      "Building strong fundamentals in Data Structures, Algorithms, Statistics, and Data Mining.",
-      "Balancing academic excellence with professional portfolio development and industry-level certifications."
-    ],
-    technologies: ["Computer Science", "Informatics", "Data Science"]
   },
   {
     id: 5,
@@ -247,7 +247,7 @@ export const projects = [
     description: "Capstone Project for DBS Foundation. Built a comprehensive recommendation system for Bali tourism with web scraping and backend integration.",
     tech: ["TensorFlow", "Recommender System", "Web Scraping"],
     github: "https://github.com/mariouskono/nusabalifix",
-    demo: "https://tiny-faun-d9a27c.netlify.app/",
+    demo: "https://nusabali.netlify.app/",
     image: "/assets/images/project-bali.jpg",
     featured: true
   },
@@ -256,7 +256,7 @@ export const projects = [
     title: "OVO App Sentiment Analysis",
     description: "Analyzed user reviews to understand customer perception using Random Forest (93% Train Acc) and Decision Tree.",
     tech: ["NLP", "Random Forest", "Sentiment Analysis"],
-    github: "https://github.com/mariouskono",
+    github: "https://github.com/mariouskono/analisis-sentimen-ovo",
     demo: null,
     image: "/assets/images/project-ovo.jpg",
     featured: false
@@ -266,7 +266,7 @@ export const projects = [
     title: "Income Survey Analysis",
     description: "Conducted clustering (K-Means) and classification to identify income patterns and anomalies for data cleaning.",
     tech: ["K-Means", "Clustering", "Scikit-Learn"],
-    github: "https://github.com/mariouskono",
+    github: "https://github.com/mariouskono/notebook-income",
     demo: null,
     image: "/assets/images/project-income.jpg",
     featured: false
