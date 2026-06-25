@@ -191,14 +191,14 @@ const Projects = () => {
             </div>
           </div>
 
-          {/* MOBILE LAYOUT — 1 kolom penuh, lebih rapi & mudah dibaca */}
+          {/* MOBILE LAYOUT — 2 kolom */}
           <div className="md:hidden flex flex-col gap-3">
             {/* Visible projects */}
-            <div className="project-wrapper flex flex-col gap-3">
+            <div className="project-wrapper grid grid-cols-2 gap-2 sm:gap-3">
               {projects.slice(0, 6).map((project) => (
                 <div
                   key={`mobile-visible-${project.id}`}
-                  className="relative h-[180px] bg-slate-900 border-4 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] overflow-hidden"
+                  className="relative h-[200px] sm:h-[220px] bg-slate-900 border-2 sm:border-4 border-slate-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] sm:shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] overflow-hidden"
                 >
                   {/* Background image */}
                   {project.image && (
@@ -211,28 +211,28 @@ const Projects = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/60 to-transparent"></div>
 
                   {/* Content */}
-                  <div className="absolute inset-0 p-4 flex flex-col justify-end z-10">
-                    <h3 className="font-display font-black text-white text-lg leading-tight mb-1">{project.title}</h3>
-                    <p className="text-slate-300 text-xs leading-relaxed line-clamp-2 mb-2">{project.description}</p>
-                    <div className="flex flex-wrap gap-1 mb-2">
-                      {project.tech.slice(0, 3).map((t, i) => (
-                        <span key={i} className="text-[9px] font-mono font-bold text-slate-900 bg-[#f4efe6] px-1.5 py-0.5 uppercase">
+                  <div className="absolute inset-0 p-2 sm:p-3 flex flex-col justify-end z-10">
+                    <h3 className="font-display font-black text-white text-xs sm:text-sm leading-tight mb-1 line-clamp-2">{project.title}</h3>
+                    <p className="text-slate-300 text-[9px] sm:text-[10px] leading-relaxed line-clamp-2 mb-1.5">{project.description}</p>
+                    <div className="flex flex-wrap gap-1 mb-1.5">
+                      {project.tech.slice(0, 2).map((t, i) => (
+                        <span key={i} className="text-[8px] sm:text-[9px] font-mono font-bold text-slate-900 bg-[#f4efe6] px-1 py-0.5 uppercase">
                           {t}
                         </span>
                       ))}
-                      {project.tech.length > 3 && (
-                        <span className="text-[9px] font-mono font-bold text-slate-400">+{project.tech.length - 3}</span>
+                      {project.tech.length > 2 && (
+                        <span className="text-[8px] sm:text-[9px] font-mono font-bold text-slate-400">+{project.tech.length - 2}</span>
                       )}
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-1 sm:gap-2 mt-auto">
                       {project.demo && (
-                        <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1 px-3 py-1.5 bg-[#4ade80] border-2 border-slate-900 text-slate-900 font-bold text-[10px] uppercase shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]" style={{ minHeight: 32 }}>
-                          Visit <ExternalLink size={10} />
+                        <a href={project.demo} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-1 px-1 py-1 sm:px-2 sm:py-1.5 bg-[#4ade80] border border-slate-900 text-slate-900 font-bold text-[8px] sm:text-[9px] uppercase shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" style={{ minHeight: 24 }}>
+                          Visit <ExternalLink size={8} />
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-1 px-3 py-1.5 bg-[#f4efe6] border-2 border-slate-900 text-slate-900 font-bold text-[10px] uppercase shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]" style={{ minHeight: 32 }}>
-                          Repo <Github size={10} />
+                        <a href={project.github} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-1 px-1 py-1 sm:px-2 sm:py-1.5 bg-[#f4efe6] border border-slate-900 text-slate-900 font-bold text-[8px] sm:text-[9px] uppercase shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" style={{ minHeight: 24 }}>
+                          Repo <Github size={8} />
                         </a>
                       )}
                     </div>
@@ -244,28 +244,28 @@ const Projects = () => {
             {/* Expandable mobile projects */}
             <div className={`grid transition-[grid-template-rows] duration-1000 ease-[0.16,1,0.3,1] ${showAll ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
               <div className="overflow-hidden">
-                <div className="project-wrapper flex flex-col gap-3 pt-3">
+                <div className="project-wrapper grid grid-cols-2 gap-2 sm:gap-3 pt-3">
                   {projects.slice(6).map((project) => (
                     <div
                       key={`mobile-hidden-${project.id}`}
-                      className="relative h-[180px] bg-slate-900 border-4 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] overflow-hidden"
+                      className="relative h-[200px] sm:h-[220px] bg-slate-900 border-2 sm:border-4 border-slate-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] sm:shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] overflow-hidden"
                     >
                       {project.image && (
                         <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover opacity-40" />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/60 to-transparent"></div>
-                      <div className="absolute inset-0 p-4 flex flex-col justify-end z-10">
-                        <h3 className="font-display font-black text-white text-lg leading-tight mb-1">{project.title}</h3>
-                        <p className="text-slate-300 text-xs leading-relaxed line-clamp-2 mb-2">{project.description}</p>
-                        <div className="flex flex-wrap gap-1 mb-2">
-                          {project.tech.slice(0, 3).map((t, i) => (
-                            <span key={i} className="text-[9px] font-mono font-bold text-slate-900 bg-[#f4efe6] px-1.5 py-0.5 uppercase">{t}</span>
+                      <div className="absolute inset-0 p-2 sm:p-3 flex flex-col justify-end z-10">
+                        <h3 className="font-display font-black text-white text-xs sm:text-sm leading-tight mb-1 line-clamp-2">{project.title}</h3>
+                        <p className="text-slate-300 text-[9px] sm:text-[10px] leading-relaxed line-clamp-2 mb-1.5">{project.description}</p>
+                        <div className="flex flex-wrap gap-1 mb-1.5">
+                          {project.tech.slice(0, 2).map((t, i) => (
+                            <span key={i} className="text-[8px] sm:text-[9px] font-mono font-bold text-slate-900 bg-[#f4efe6] px-1 py-0.5 uppercase">{t}</span>
                           ))}
-                          {project.tech.length > 3 && <span className="text-[9px] font-mono font-bold text-slate-400">+{project.tech.length - 3}</span>}
+                          {project.tech.length > 2 && <span className="text-[8px] sm:text-[9px] font-mono font-bold text-slate-400">+{project.tech.length - 2}</span>}
                         </div>
-                        <div className="flex gap-2">
-                          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1 px-3 py-1.5 bg-[#4ade80] border-2 border-slate-900 text-slate-900 font-bold text-[10px] uppercase shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">Visit <ExternalLink size={10} /></a>}
-                          {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-1 px-3 py-1.5 bg-[#f4efe6] border-2 border-slate-900 text-slate-900 font-bold text-[10px] uppercase shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">Repo <Github size={10} /></a>}
+                        <div className="flex flex-wrap gap-1 sm:gap-2 mt-auto">
+                          {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-1 px-1 py-1 sm:px-2 sm:py-1.5 bg-[#4ade80] border border-slate-900 text-slate-900 font-bold text-[8px] sm:text-[9px] uppercase shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" style={{ minHeight: 24 }}>Visit <ExternalLink size={8} /></a>}
+                          {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-1 px-1 py-1 sm:px-2 sm:py-1.5 bg-[#f4efe6] border border-slate-900 text-slate-900 font-bold text-[8px] sm:text-[9px] uppercase shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" style={{ minHeight: 24 }}>Repo <Github size={8} /></a>}
                         </div>
                       </div>
                     </div>

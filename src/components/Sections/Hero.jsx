@@ -65,7 +65,7 @@ const Hero = () => {
           <div 
             key={i}
             ref={el => floatingElementsRef.current[i] = el}
-            className="floating-label absolute whitespace-nowrap text-3xl md:text-5xl font-display font-black text-slate-900/5 select-none"
+            className="floating-label absolute whitespace-nowrap text-3xl md:text-5xl font-display font-black text-slate-900/15 select-none"
             style={{ top: label.top, left: label.left }}
           >
             {label.text}
