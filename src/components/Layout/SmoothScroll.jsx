@@ -3,36 +3,42 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Meregistrasi plugin ScrollTrigger ke dalam core GSAP
 gsap.registerPlugin(ScrollTrigger);
 
 const SmoothScroll = ({ children }) => {
   useEffect(() => {
-    // 1. Inisialisasi Lenis (Mesin Smooth Scroll)
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
     const lenis = new Lenis({
-      duration: 1.2, // Durasi momentum scroll. Angka 1.2 memberikan keseimbangan antara responsivitas dan kehalusan.
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Persamaan matematika untuk perlambatan (easing) natural.
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1, // Kecepatan scroll roda mouse
-      touchMultiplier: 2, // Kecepatan scroll saat disentuh (mobile)
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
     });
 
-    // 2. Sinkronisasi Lenis dengan GSAP ScrollTrigger
-    // Ini memastikan animasi GSAP terpicu secara presisi saat halaman di-scroll oleh Lenis
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
-    // 3. Mengintegrasikan Lenis ke dalam detak (ticker) GSAP
-    gsap.ticker.add((time) => {
+    const update = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
 
-    // Menonaktifkan lag smoothing bawaan GSAP agar tidak bentrok dengan Lenis
+    gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
-    // 4. Cleanup function (Mencegah memory leak saat komponen di-unmount)
     return () => {
+      gsap.ticker.remove(update);
+      lenis.off('scroll', ScrollTrigger.update);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
     };
   }, []);
 

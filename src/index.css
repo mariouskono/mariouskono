@@ -1,70 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ==========================================
-   Global Mobile Safety Rules
-   ========================================== */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
-}
-
-body {
-  @apply bg-cream-50 text-slate-900 transition-colors duration-500;
-  font-family: 'DM Sans', 'Inter', sans-serif;
-  overflow-x: hidden;
-  /* Prevent horizontal scroll bleed on mobile */
-  max-width: 100vw;
-}
-
-/* Prevent images and media from causing overflow */
-img, video, iframe, embed, object {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Hide default cursor on desktop when using CustomCursor */
-@media (min-width: 768px) {
-  body, a, button {
-    cursor: none !important;
+@layer base {
+  html {
+    overflow-x: clip;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
   }
-}
 
-/* Premium Gradient Orbs */
-.bg-gradient-radial {
-  background-image: radial-gradient(var(--tw-gradient-stops));
-}
+  body {
+    @apply bg-cream-50 text-slate-900;
+    font-family: 'Inter', sans-serif;
+    overflow-x: clip;
+    max-width: 100vw;
+  }
 
-.hover-target {
-  /* Class to trigger custom cursor expansion */
-}
+  /* Ensure no section causes horizontal scroll without breaking sticky/pinning */
+  section {
+    overflow-x: clip;
+    max-width: 100%;
+  }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
-::-webkit-scrollbar {
-  display: none;
-}
+  /* Neo-Brutalist high-contrast keyboard focus indicator */
+  :focus-visible {
+    outline: 3px solid #f97316;
+    outline-offset: 3px;
+  }
 
-/* Utilities */
-.glass-nav {
-  @apply backdrop-blur-md bg-white/70 dark:bg-navy-900/80 border-b border-gray-200 dark:border-navy-700;
-}
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  ::-webkit-scrollbar {
+    display: none;
+  }
 
-/* Section padding: compact on mobile, full on desktop */
-.section-padding {
-  @apply py-12 px-4 md:py-20 md:px-12 lg:px-24;
-}
+  /* Hide default cursor only on fine-pointer hover devices where CustomCursor is visible */
+  @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+    body, a, button {
+      cursor: none !important;
+    }
+  }
 
-/* Ensure no element causes horizontal scroll */
-section {
-  overflow-x: hidden;
-  max-width: 100%;
+  /* Respect user motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }

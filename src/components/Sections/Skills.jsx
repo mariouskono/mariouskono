@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,7 +15,10 @@ const Skills = () => {
         trigger: '.skill-header',
         start: 'top 85%',
       },
-      y: 30, opacity: 0, duration: 0.8, ease: 'power3.out'
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
     });
 
     gsap.from('.skill-wrapper', {
@@ -23,18 +26,17 @@ const Skills = () => {
         trigger: '.skill-grid',
         start: 'top 80%',
       },
-      y: 40, 
-      opacity: 0, 
-      duration: 0.8, 
+      y: 40,
+      opacity: 0,
+      duration: 0.8,
       stagger: 0.1,
-      ease: 'back.out(1.2)'
+      ease: 'back.out(1.2)',
     });
   }, { scope: containerRef });
 
   return (
     <section id="skills" ref={containerRef} className="relative z-10 py-16 md:py-32 bg-slate-900 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-12">
-        
         {/* Header */}
         <div className="skill-header flex items-center gap-3 md:gap-4 mb-10 md:mb-20">
           <span className="text-[#f4efe6] font-mono text-base md:text-xl font-bold">02.</span>
@@ -50,30 +52,26 @@ const Skills = () => {
             const IconComponent = skill.icon;
             return (
               <div key={index} className="skill-wrapper flex justify-center w-full">
-                <div className="group bg-[#f4efe6] p-4 md:p-6 border-4 border-[#f4efe6] shadow-[4px_4px_0px_0px_rgba(244,239,230,0.2)] hover:-translate-y-2 hover:border-[#4ade80] transition-all duration-300 hover-target w-full flex flex-col items-center justify-center gap-2 md:gap-4">
-                  
-                  {/* Icon — smaller on mobile */}
+                <div className="group bg-[#f4efe6] p-4 md:p-6 border-4 border-[#f4efe6] shadow-[4px_4px_0px_0px_rgba(244,239,230,0.2)] hover:-translate-y-2 hover:border-[#4ade80] transition-all duration-300 w-full flex flex-col items-center justify-center gap-2.5 md:gap-4">
+                  {/* Single Responsive Icon */}
                   <div className="text-slate-900 transition-transform duration-500 z-10 group-hover:scale-110 transform">
-                    <IconComponent size={32} strokeWidth={2} className="md:hidden" />
-                    <IconComponent size={48} strokeWidth={2} className="hidden md:block" />
+                    <IconComponent strokeWidth={2} className="w-8 h-8 md:w-12 md:h-12" aria-hidden="true" />
                   </div>
-                  
+
                   {/* Text */}
                   <div className="text-center z-10">
-                    <h3 className="text-sm md:text-lg font-display font-black text-slate-900 mb-0.5 uppercase leading-tight">
+                    <h3 className="text-sm md:text-lg font-display font-black text-slate-900 mb-1 uppercase leading-tight">
                       {skill.name}
                     </h3>
-                    <p className="text-[9px] md:text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
+                    <p className="text-xs font-mono font-bold text-slate-700 tracking-wide uppercase">
                       {skill.category}
                     </p>
                   </div>
-
                 </div>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );
